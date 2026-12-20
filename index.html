@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أثيل ATHIL — دار جزائرية للفخامة | الدفع عند الاستلام</title>
+<meta name="description" content="قالب متجر فاخر أصلي: تجميع ثلاثي الأبعاد بالتمرير، منتجات جزائرية فاخرة، الدفع عند الاستلام والتوصيل إلى 69 ولاية.">
+<style>
+:root{
+  --bg:#0a0908; --bg2:#12100d; --panel:#171410; --panel2:#1e1a14;
+  --gold:#c9a45c; --gold2:#e8cf8f; --gold3:#8a6d33;
+  --cream:#f3ead8; --muted:#b8ab90; --line:rgba(201,164,92,.28);
+  --ok:#7fc97f; --err:#e08a7a;
+  --radius:20px;
+  --font:"Segoe UI",Tahoma,Arial,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--cream);
+  line-height:1.75;overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 500px at 85% -5%,rgba(201,164,92,.16),transparent 60%),
+    radial-gradient(700px 500px at 5% 30%,rgba(201,164,92,.08),transparent 60%),
+    linear-gradient(180deg,#0d0b09,#0a0908 40%,#0c0a08);
+}
+::selection{background:var(--gold);color:#171205}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+h1,h2,h3{line-height:1.35;font-weight:800}
+.eyebrow{color:var(--gold2);letter-spacing:.14em;font-size:.82rem;font-weight:700}
+.gold{color:var(--gold2)}
+section{padding:96px 0;position:relative}
+.sec-head{max-width:760px;margin:0 auto 48px;text-align:center}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,3rem);margin:10px 0 12px}
+.sec-head p{color:var(--muted)}
+/* كلمات العناوين */
+[data-words] .w{display:inline-block;opacity:0;transform:translateY(26px) rotate(2deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+[data-words].in .w{opacity:1;transform:none}
+/* أزرار */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;justify-content:center;
+  padding:15px 32px;border-radius:999px;border:1px solid var(--gold);
+  font-family:var(--font);font-size:1.02rem;font-weight:800;cursor:pointer;
+  transition:background .3s,color .3s,box-shadow .3s;will-change:transform;
+}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));color:#1c1405;box-shadow:0 12px 34px rgba(201,164,92,.28)}
+.btn-gold:hover{box-shadow:0 16px 42px rgba(201,164,92,.45)}
+.btn-ghost{background:transparent;color:var(--gold2)}
+.btn-ghost:hover{background:rgba(201,164,92,.12)}
+/* الترويسة */
+header{
+  position:fixed;inset-inline:0;top:0;z-index:60;
+  background:rgba(10,9,8,.78);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-size:1.45rem;font-weight:900;letter-spacing:.02em}
+.logo small{display:block;font-size:.62rem;letter-spacing:.42em;color:var(--gold);font-weight:700}
+.logo-mark{width:44px;height:44px;flex:none}
+.nav-links{display:flex;gap:28px;color:var(--muted);font-weight:600;font-size:.96rem}
+.nav-links a:hover{color:var(--gold2)}
+.nav-cta{padding:10px 22px;font-size:.92rem}
+@media(max-width:820px){.nav-links{display:none}}
+/* البطل */
+.hero{min-height:100svh;display:flex;align-items:center;padding:150px 0 90px;overflow:hidden}
+.hero::before,.hero::after{
+  content:"";position:absolute;border:1px solid rgba(201,164,92,.22);border-radius:50%;
+  pointer-events:none;
+}
+.hero::before{width:640px;height:640px;inset-inline-start:-220px;top:-180px}
+.hero::after{width:420px;height:420px;inset-inline-end:-140px;bottom:-160px;border-color:rgba(201,164,92,.14)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.6rem);margin:16px 0 18px}
+.hero .lead{color:var(--muted);font-size:1.16rem;max-width:560px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
+.hero-stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-stats b{font-size:1.45rem;color:var(--gold2);display:block;line-height:1.2}
+.hero-stats span{color:var(--muted);font-size:.88rem}
+.hero-art{position:relative;display:grid;place-items:center}
+.hero-art .halo{
+  position:absolute;width:min(430px,86vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,164,92,.30),rgba(201,164,92,.05) 62%,transparent 72%);
+  animation:pulse 5s ease-in-out infinite;
+}
+.hero-art svg{width:min(380px,80vw);position:relative;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6));animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.07);opacity:.65}}
+.scroll-hint{margin-top:44px;color:var(--muted);font-size:.9rem;display:flex;align-items:center;gap:10px}
+.scroll-hint i{width:24px;height:40px;border:1.5px solid var(--gold);border-radius:14px;display:inline-block;position:relative;flex:none}
+.scroll-hint i::after{content:"";position:absolute;top:7px;inset-inline-start:50%;width:5px;height:9px;margin-inline-start:-2.5px;border-radius:4px;background:var(--gold2);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero .lead{margin-inline:auto}.hero-cta,.hero-stats,.scroll-hint{justify-content:center}
+  .hero-art{order:-1}.hero{padding-top:120px}
+}
+/* ===== التجميع ثلاثي الأبعاد ===== */
+.assembly{padding:0}
+.assembly-track{height:460vh;position:relative}
+.assembly-sticky{
+  position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(800px 520px at 50% 55%,rgba(201,164,92,.13),transparent 65%);
+}
+.assembly-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:min(1180px,92%);margin-inline:auto}
+.stage-copy{position:relative;min-height:330px}
+.stage-copy .sec-head{text-align:start;margin:0 0 8px}
+.stage-panel{position:absolute;inset-inline:0;top:150px;opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.stage-panel.active{opacity:1;transform:none;pointer-events:auto}
+.stage-panel .num{
+  display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--gold);color:var(--gold2);font-weight:900;font-size:1.1rem;margin-bottom:14px;
+  background:rgba(201,164,92,.1);
+}
+.stage-panel h3{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:10px}
+.stage-panel p{color:var(--muted);max-width:460px;font-size:1.05rem}
+.stage-dots{display:flex;gap:10px;margin-top:26px;position:absolute;top:452px;inset-inline-start:0}
+.stage-dots button{
+  width:34px;height:5px;border-radius:99px;border:0;background:rgba(201,164,92,.25);cursor:pointer;padding:0;
+  transition:background .3s;
+}
+.stage-dots button.on{background:var(--gold2)}
+/* المشهد ثلاثي الأبعاد: CSS فقط */
+.scene{perspective:1200px;display:grid;place-items:center;min-height:520px}
+.watch3d{
+  position:relative;width:min(340px,74vw);aspect-ratio:340/560;
+  transform-style:preserve-3d;will-change:transform;
+}
+.layer{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,opacity}
+.layer svg{width:100%;height:100%}
+.scene-shadow{
+  position:absolute;bottom:6%;width:62%;height:34px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);filter:blur(6px);
+}
+@media(max-width:900px){
+  .assembly-grid{grid-template-columns:1fr;gap:6px}
+  .scene{min-height:330px;order:-1}
+  .watch3d{width:min(200px,54vw)}
+  .stage-copy{min-height:272px;text-align:center}
+  .stage-copy .sec-head{text-align:center}
+  .stage-panel{top:104px}.stage-panel p{margin-inline:auto}
+  .stage-dots{top:330px;inset-inline:0;justify-content:center}
+}
+/* ===== الكاروسيل ===== */
+.carousel-shell{position:relative}
+.carousel{
+  display:flex;gap:22px;overflow-x:auto;padding:14px 4px 30px;
+  scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;
+  -webkit-overflow-scrolling:touch;
+}
+.carousel::-webkit-scrollbar{display:none}
+.carousel.dragging{cursor:grabbing;scroll-snap-type:none}
+.card{
+  flex:0 0 min(320px,84vw);scroll-snap-align:start;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .35s ease,border-color .35s ease;user-select:none;
+}
+.card:hover{transform:translateY(-8px);border-color:rgba(201,164,92,.65)}
+.card-art{
+  height:230px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(300px 200px at 50% 42%,rgba(201,164,92,.28),rgba(201,164,92,.04) 68%),#14110d;
+}
+.card-art svg{width:170px;height:190px;pointer-events:none}
+.card-art .tag{
+  position:absolute;top:14px;inset-inline-start:14px;background:rgba(10,9,8,.72);
+  border:1px solid var(--line);color:var(--gold2);font-size:.74rem;font-weight:700;
+  padding:4px 12px;border-radius:999px;
+}
+.card-body{padding:22px}
+.card-body h3{font-size:1.22rem;margin-bottom:6px}
+.card-body p{color:var(--muted);font-size:.94rem;min-height:52px}
+.price-row{display:flex;align-items:baseline;gap:12px;margin:14px 0 18px;flex-wrap:wrap}
+.price{font-size:1.5rem;font-weight:900;color:var(--gold2)}
+.old-price{color:var(--muted);text-decoration:line-through;font-size:.95rem}
+.card .btn{width:100%;padding:13px 20px}
+.car-nav{display:flex;gap:12px;justify-content:center;margin-top:6px}
+.car-nav button{
+  width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);
+  background:transparent;color:var(--gold2);font-size:1.25rem;cursor:pointer;font-family:var(--font);
+  transition:background .3s;
+}
+.car-nav button:hover{background:rgba(201,164,92,.15)}
+.drag-hint{text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:8px}
+/* لماذا نحن */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.why{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 24px;transition:transform .35s,border-color .35s;
+}
+.why:hover{transform:translateY(-6px);border-color:rgba(201,164,92,.6)}
+.why .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(201,164,92,.12);border:1px solid var(--line);margin-bottom:16px}
+.why .ic svg{width:30px;height:30px}
+.why h3{font-size:1.12rem;margin-bottom:8px}
+.why p{color:var(--muted);font-size:.94rem}
+@media(max-width:960px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.why-grid{grid-template-columns:1fr}}
+/* الطلب */
+.order-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start}
+.order-copy h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:10px 0 14px}
+.order-copy p{color:var(--muted);max-width:480px}
+.order-points{list-style:none;margin-top:26px;display:grid;gap:14px}
+.order-points li{display:flex;gap:12px;align-items:flex-start;color:var(--cream)}
+.order-points b{color:var(--gold2)}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font-size:.8rem;margin-top:3px}
+form.order-form{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:24px;padding:34px;
+  box-shadow:0 30px 70px rgba(0,0,0,.45);
+}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;margin-bottom:8px;font-size:.96rem}
+.field input,.field select{
+  width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+  background:#100e0b;color:var(--cream);font-family:var(--font);font-size:1rem;outline:none;
+  transition:border-color .3s,box-shadow .3s;
+}
+.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.field .hint{font-size:.82rem;color:var(--muted);margin-top:6px}
+.field .err{display:none;font-size:.85rem;color:var(--err);margin-top:6px;font-weight:600}
+.field.invalid input,.field.invalid select{border-color:var(--err)}
+.field.invalid .err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.two{grid-template-columns:1fr}form.order-form{padding:24px}}
+.summary{
+  border:1px dashed var(--line);border-radius:14px;padding:16px 18px;margin:6px 0 20px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:rgba(201,164,92,.06);
+}
+.summary span{color:var(--muted)} .summary b{color:var(--gold2);font-size:1.15rem}
+form .btn{width:100%}
+.form-note{text-align:center;color:var(--muted);font-size:.86rem;margin-top:14px}
+@media(max-width:900px){.order-grid{grid-template-columns:1fr}}
+/* الأسئلة */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:14px}
+details{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 24px;
+}
+summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold2);font-size:1.4rem;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding-bottom:18px}
+/* التذييل */
+footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#0c0a08}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:36px}
+footer h4{margin-bottom:14px;color:var(--gold2)}
+footer p,footer a{color:var(--muted);font-size:.95rem}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a:hover{color:var(--gold2)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr}}
+/* واتساب عائم */
+.wa-float{
+  position:fixed;bottom:22px;inset-inline-start:22px;z-index:70;
+  width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+  background:#1faa55;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  transition:transform .3s;
+}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+/* تقليل الحركة: التجميع مكتمل بلا حركة */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-words] .w,.reveal{opacity:1;transform:none}
+  .assembly-track{height:auto}
+  .assembly-sticky{position:static;height:auto;padding:96px 0}
+  .stage-copy{min-height:0}
+  .stage-panel{position:static;opacity:1;transform:none;pointer-events:auto;margin-bottom:26px}
+  .stage-dots{display:none}
+  .carousel{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="أثيل">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#c9a45c" stroke-width="2"/><path d="M24 10 L34 36 H29.5 L24 20 L18.5 36 H14 Z" fill="#e8cf8f"/><line x1="19" y1="29" x2="29" y2="29" stroke="#0a0908" stroke-width="2"/></svg>
+      <span>أثيل<small>ATHIL</small></span>
+    </a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a href="#assembly">حرفة التجميع</a>
+      <a href="#products">المنتجات</a>
+      <a href="#why">لماذا نحن</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <a class="btn btn-gold nav-cta magnetic" href="#order">اطلب الآن</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ===== البطل السينمائي ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">دار جزائرية للفخامة · صناعة بإتقان</p>
+      <h1 data-words>فخامة تُولد قطعةً قطعة، وتُقتنى بثقة</h1>
+      <p class="lead">ساعات وجلديات وعطور تُصمَّم وتُجمَّع بعناية الحرفيين، وتصلك أينما كنت في الجزائر. تدفع فقط عند الاستلام، بعد أن ترى القطعة بين يديك.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold magnetic" href="#products">اكتشف المجموعة</a>
+        <a class="btn btn-ghost magnetic" href="#assembly">شاهد التجميع ثلاثي الأبعاد</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>69</b><span>ولاية توصيل</span></div>
+        <div><b>عند الاستلام</b><span>الدفع نقداً بلا مخاطرة</span></div>
+        <div><b>+12,000</b><span>زبون يثق بنا</span></div>
+      </div>
+      <p class="scroll-hint"><i aria-hidden="true"></i> مرّر للأسفل لتشاهد الساعة تتجمّع أمامك</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="halo"></div>
+      <!-- حقيبة جلدية مرسومة أصلية -->
+      <svg viewBox="0 0 380 340" role="img" aria-label="حقيبة جلدية فاخرة">
+        <defs>
+          <linearGradient id="bagBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a3421"/><stop offset=".55" stop-color="#33220f"/><stop offset="1" stop-color="#1f1409"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e8cf8f"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#8a6d33"/>
+          </linearGradient>
+        </defs>
+        <path d="M120 118 C120 42 260 42 260 118" fill="none" stroke="url(#goldGrad)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M120 118 C120 58 260 58 260 118" fill="none" stroke="#241708" stroke-width="4" stroke-linecap="round"/>
+        <path d="M58 128 L322 128 L342 300 Q343 322 320 322 L60 322 Q37 322 38 300 Z" fill="url(#bagBody)" stroke="#c9a45c" stroke-width="2"/>
+        <path d="M58 128 L322 128 L330 196 Q190 238 50 196 Z" fill="#3d2a16" stroke="#c9a45c" stroke-width="1.6"/>
+        <path d="M66 140 L314 140 L320 190 Q190 228 60 190 Z" fill="none" stroke="#e8cf8f" stroke-width="1.4" stroke-dasharray="6 6" opacity=".75"/>
+        <rect x="160" y="196" width="60" height="46" rx="9" fill="url(#goldGrad)"/>
+        <circle cx="190" cy="219" r="11" fill="#241708"/>
+        <circle cx="190" cy="219" r="5" fill="#e8cf8f"/>
+        <path d="M74 322 L84 214 M306 322 L296 214" stroke="rgba(232,207,143,.35)" stroke-width="2"/>
+        <text x="190" y="292" text-anchor="middle" fill="#e8cf8f" font-size="17" letter-spacing="6" font-family="Georgia,serif">ATHIL</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== التجميع ثلاثي الأبعاد بالمراحل ===== -->
+<section class="assembly" id="assembly" aria-label="تجميع الساعة ثلاثي الأبعاد">
+  <div class="assembly-track" id="assemblyTrack">
+    <div class="assembly-sticky">
+      <div class="assembly-grid">
+        <div class="stage-copy">
+          <div class="sec-head">
+            <p class="eyebrow">حرفة التجميع</p>
+            <h2 data-words>مرّر… وشاهد الساعة تُولد</h2>
+          </div>
+          <article class="stage-panel" data-stage="0">
+            <span class="num">١</span>
+            <h3>الحزام الجلدي</h3>
+            <p>يبدأ كل شيء بجلد طبيعي يُقصّ ويُخاط يدوياً بخيوط ذهبية، ليحتضن معصمك براحة تدوم سنوات.</p>
+          </article>
+          <article class="stage-panel" data-stage="1">
+            <span class="num">٢</span>
+            <h3>الهيكل الذهبي</h3>
+            <p>هيكل مصقول بلمسة ذهبية دافئة، يُشكَّل بدقة ليحمي قلب الساعة ويمنحها حضورها المهيب.</p>
+          </article>
+          <article class="stage-panel" data-stage="2">
+            <span class="num">٣</span>
+            <h3>الميناء العميق</h3>
+            <p>ميناء بلون الليل، مؤشرات ذهبية مرسومة واحداً واحداً، وقرص فرعي يضيف عمقاً وحركة.</p>
+          </article>
+          <article class="stage-panel" data-stage="3">
+            <span class="num">٤</span>
+            <h3>العقارب</h3>
+            <p>عقارب رشيقة تنساب فوق الميناء بصمت، لتخبرك بالوقت كما يليق بقطعة فاخرة.</p>
+          </article>
+          <article class="stage-panel" data-stage="4">
+            <span class="num">٥</span>
+            <h3>الزجاج والتاج — اكتملت</h3>
+            <p>زجاج مقوّى بلمعة كريستالية وتاج مضلّع يختم القطعة. ساعة «أثيل الذهبية» جاهزة لمعصمك، والدفع عند الاستلام.</p>
+          </article>
+          <div class="stage-dots" role="tablist" aria-label="مراحل التجميع">
+            <button type="button" data-goto="0" aria-label="المرحلة 1"></button>
+            <button type="button" data-goto="1" aria-label="المرحلة 2"></button>
+            <button type="button" data-goto="2" aria-label="المرحلة 3"></button>
+            <button type="button" data-goto="3" aria-label="المرحلة 4"></button>
+            <button type="button" data-goto="4" aria-label="المرحلة 5"></button>
+          </div>
+        </div>
+
+        <div class="scene" aria-hidden="true">
+          <div class="watch3d" id="watch3d">
+            <!-- الطبقة 1: الحزام -->
+            <div class="layer" data-layer="0">
+              <svg viewBox="0 0 340 560">
+                <defs><linearGradient id="strapG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#241708"/><stop offset=".5" stop-color="#4a3421"/><stop offset="1" stop-color="#241708"/>
+                </linearGradient></defs>
+                <path d="M128 8 L212 8 L202 196 L138 196 Z" fill="url(#strapG)" stroke="#c9a45c" stroke-width="1.6"/>
+                <path d="M138 364 L202 364 L214 552 L126 552 Z" fill="url(#strapG)" stroke="#c9a45c" stroke-width="1.6"/>
+                <path d="M140 20 L200 20 L193 184 L147 184 Z M147 376 L193 376 L202 540 L138 540 Z" fill="none" stroke="#e8cf8f" stroke-width="1.6" stroke-dasharray="7 6" opacity=".8"/>
+                <circle cx="170" cy="452" r="6" fill="#0d0a06" stroke="#c9a45c"/>
+                <circle cx="170" cy="486" r="6" fill="#0d0a06" stroke="#c9a45c"/>
+                <circle cx="170" cy="520" r="6" fill="#0d0a06" stroke="#c9a45c"/>
+                <rect x="124" y="392" width="92" height="20" rx="9" fill="none" stroke="#c9a45c" stroke-width="4"/>
+              </svg>
+            </div>
+            <!-- الطبقة 2: الهيكل -->
+            <div class="layer" data-layer="1">
+              <svg viewBox="0 0 340 560">
+                <defs><radialGradient id="caseG" cx=".35" cy=".3" r=".9">
+                  <stop offset="0" stop-color="#f0dcab"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#7c5f2a"/>
+                </radialGradient></defs>
+                <path d="M118 196 L138 160 L202 160 L222 196 Z M118 364 L138 400 L202 400 L222 364 Z" fill="url(#caseG)"/>
+                <circle cx="170" cy="280" r="124" fill="url(#caseG)"/>
+                <circle cx="170" cy="280" r="124" fill="none" stroke="#5e471c" stroke-width="2"/>
+                <circle cx="170" cy="280" r="110" fill="#191410"/>
+                <g stroke="#3a2c14" stroke-width="3">
+                  <line x1="170" y1="158" x2="170" y2="172"/><line x1="170" y1="388" x2="170" y2="402"/>
+                  <line x1="48" y1="280" x2="62" y2="280"/><line x1="278" y1="280" x2="292" y2="280"/>
+                  <line x1="84" y1="194" x2="94" y2="204"/><line x1="246" y1="356" x2="256" y2="366"/>
+                  <line x1="256" y1="194" x2="246" y2="204"/><line x1="94" y1="356" x2="84" y2="366"/>
+                </g>
+              </svg>
+            </div>
+            <!-- الطبقة 3: الميناء -->
+            <div class="layer" data-layer="2">
+              <svg viewBox="0 0 340 560">
+                <defs><radialGradient id="dialG" cx=".4" cy=".35" r=".95">
+                  <stop offset="0" stop-color="#2b241a"/><stop offset=".6" stop-color="#171310"/><stop offset="1" stop-color="#0b0908"/>
+                </radialGradient></defs>
+                <circle cx="170" cy="280" r="108" fill="url(#dialG)"/>
+                <circle cx="170" cy="280" r="94" fill="none" stroke="rgba(201,164,92,.45)" stroke-width="1.4"/>
+                <g fill="#e8cf8f">
+                  <rect x="165" y="182" width="10" height="24" rx="3"/>
+                  <rect x="165" y="354" width="10" height="24" rx="3"/>
+                  <rect x="72" y="275" width="24" height="10" rx="3"/>
+                  <rect x="244" y="275" width="24" height="10" rx="3"/>
+                </g>
+                <g fill="#c9a45c">
+                  <circle cx="221" cy="203" r="5"/><circle cx="247" cy="229" r="5"/>
+                  <circle cx="247" cy="331" r="5"/><circle cx="221" cy="357" r="5"/>
+                  <circle cx="119" cy="357" r="5"/><circle cx="93" cy="331" r="5"/>
+                  <circle cx="93" cy="229" r="5"/><circle cx="119" cy="203" r="5"/>
+                </g>
+                <circle cx="170" cy="330" r="27" fill="none" stroke="#c9a45c" stroke-width="2"/>
+                <line x1="170" y1="330" x2="186" y2="316" stroke="#e8cf8f" stroke-width="3" stroke-linecap="round"/>
+                <text x="170" y="238" text-anchor="middle" fill="#e8cf8f" font-size="19" letter-spacing="7" font-family="Georgia,serif">ATHIL</text>
+                <text x="170" y="262" text-anchor="middle" fill="#b8ab90" font-size="11" letter-spacing="3">ALGER</text>
+              </svg>
+            </div>
+            <!-- الطبقة 4: العقارب -->
+            <div class="layer" data-layer="3">
+              <svg viewBox="0 0 340 560">
+                <path d="M170 280 L170 216 L160 280 Z" fill="#e8cf8f"/>
+                <path d="M170 280 L170 216 L180 280 Z" fill="#b08c46"/>
+                <path d="M170 280 L238 312 L170 292 Z" fill="#e8cf8f"/>
+                <path d="M170 280 L238 312 L162 288 Z" fill="#b08c46"/>
+                <line x1="170" y1="312" x2="118" y2="206" stroke="#d98a5a" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="118" cy="206" r="6" fill="#d98a5a"/>
+                <circle cx="170" cy="280" r="11" fill="#c9a45c" stroke="#5e471c" stroke-width="2"/>
+                <circle cx="170" cy="280" r="4.5" fill="#241708"/>
+              </svg>
+            </div>
+            <!-- الطبقة 5: الزجاج والتاج -->
+            <div class="layer" data-layer="4">
+              <svg viewBox="0 0 340 560">
+                <defs><linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="rgba(255,255,255,.34)"/>
+                  <stop offset=".38" stop-color="rgba(255,255,255,.05)"/>
+                  <stop offset=".62" stop-color="rgba(255,255,255,0)"/>
+                  <stop offset="1" stop-color="rgba(255,255,255,.14)"/>
+                </linearGradient></defs>
+                <circle cx="170" cy="280" r="116" fill="url(#glassG)"/>
+                <ellipse cx="122" cy="216" rx="56" ry="26" fill="rgba(255,255,255,.20)" transform="rotate(-32 122 216)"/>
+                <circle cx="170" cy="280" r="116" fill="none" stroke="rgba(240,220,171,.8)" stroke-width="2"/>
+                <rect x="292" y="262" width="26" height="36" rx="7" fill="#c9a45c" stroke="#5e471c" stroke-width="2"/>
+                <g stroke="#5e471c" stroke-width="2.4">
+                  <line x1="298" y1="264" x2="298" y2="296"/><line x1="305" y1="264" x2="305" y2="296"/><line x1="312" y1="264" x2="312" y2="296"/>
+                </g>
+                <rect x="282" y="272" width="12" height="16" fill="#8a6d33"/>
+              </svg>
+            </div>
+          </div>
+          <div class="scene-shadow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== كاروسيل المنتجات ===== -->
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">المجموعة</p>
+      <h2 data-words>قطع فاخرة تليق بحضورك</h2>
+      <p>اسحب أو مرّر بإصبعك لاستكشاف المجموعة. الدفع عند الاستلام، والتوصيل إلى 69 ولاية.</p>
+    </div>
+    <p class="drag-hint">↔ اسحب للتنقل بين المنتجات</p>
+    <div class="carousel-shell">
+      <div class="carousel" id="carousel" aria-label="كاروسيل المنتجات">
+
+        <article class="card">
+          <div class="card-art"><span class="tag">الأكثر طلباً</span>
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <path d="M78 6 L122 6 L116 62 L84 62 Z M84 158 L116 158 L124 214 L76 214 Z" fill="#3a2812" stroke="#c9a45c"/>
+              <circle cx="100" cy="110" r="54" fill="#171310" stroke="#c9a45c" stroke-width="7"/>
+              <g fill="#e8cf8f"><circle cx="100" cy="70" r="3.5"/><circle cx="100" cy="150" r="3.5"/><circle cx="60" cy="110" r="3.5"/><circle cx="140" cy="110" r="3.5"/></g>
+              <path d="M100 110 L100 82 M100 110 L124 122" stroke="#e8cf8f" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="100" cy="110" r="5" fill="#c9a45c"/>
+              <rect x="152" y="101" width="12" height="18" rx="4" fill="#c9a45c"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>ساعة أثيل الذهبية</h3>
+            <p>هيكل ذهبي مصقول، ميناء ليلي وحزام جلد طبيعي مخيط يدوياً. القطعة التي شاهدتها تتجمّع.</p>
+            <div class="price-row"><span class="price">48,500 دج</span><span class="old-price">62,000 دج</span></div>
+            <button type="button" class="btn btn-gold choose" data-product="ساعة أثيل الذهبية" data-price="48500">اطلب هذه القطعة</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art"><span class="tag">جلد طبيعي</span>
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <path d="M62 78 C62 26 138 26 138 78" fill="none" stroke="#c9a45c" stroke-width="7" stroke-linecap="round"/>
+              <path d="M28 82 L172 82 L182 188 Q183 202 168 202 L32 202 Q17 202 18 188 Z" fill="#33220f" stroke="#c9a45c" stroke-width="2"/>
+              <path d="M28 82 L172 82 L176 122 Q100 148 24 122 Z" fill="#453015" stroke="#c9a45c"/>
+              <rect x="82" y="124" width="36" height="28" rx="6" fill="#c9a45c"/><circle cx="100" cy="138" r="6" fill="#241708"/>
+              <text x="100" y="182" text-anchor="middle" fill="#e8cf8f" font-size="12" letter-spacing="4" font-family="Georgia,serif">ATHIL</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>حقيبة جلد تلمسان</h3>
+            <p>جلد بقري طبيعي يُدبغ ويُخاط في ورشات تلمسان، مع قفل ذهبي وبطانة قماشية فاخرة.</p>
+            <div class="price-row"><span class="price">32,900 دج</span><span class="old-price">41,000 دج</span></div>
+            <button type="button" class="btn btn-gold choose" data-product="حقيبة جلد تلمسان" data-price="32900">اطلب هذه القطعة</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art"><span class="tag">إصدار محدود</span>
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <rect x="82" y="18" width="36" height="34" rx="5" fill="#c9a45c"/>
+              <rect x="90" y="52" width="20" height="16" fill="#8a6d33"/>
+              <path d="M62 84 Q62 68 84 68 L116 68 Q138 68 138 84 L138 192 Q138 206 124 206 L76 206 Q62 206 62 192 Z" fill="#1d1710" stroke="#c9a45c" stroke-width="2"/>
+              <rect x="76" y="104" width="48" height="62" rx="5" fill="none" stroke="#e8cf8f"/>
+              <text x="100" y="132" text-anchor="middle" fill="#e8cf8f" font-size="11" letter-spacing="3" font-family="Georgia,serif">ATHIL</text>
+              <text x="100" y="152" text-anchor="middle" fill="#b8ab90" font-size="9">عود وعنبر</text>
+              <path d="M72 80 L84 80 L76 196 L68 196 Z" fill="rgba(255,255,255,.12)"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>عطر العود والعنبر</h3>
+            <p>عود كمبودي يمتزج بالعنبر والمسك الأبيض، ثبات يدوم طوال اليوم في قارورة 100 مل.</p>
+            <div class="price-row"><span class="price">14,500 دج</span><span class="old-price">18,900 دج</span></div>
+            <button type="button" class="btn btn-gold choose" data-product="عطر العود والعنبر" data-price="14500">اطلب هذه القطعة</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art"><span class="tag">حماية UV</span>
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <path d="M14 84 L52 74 M186 84 L148 74" stroke="#c9a45c" stroke-width="6" stroke-linecap="round"/>
+              <path d="M24 78 Q24 68 36 68 L82 68 Q94 68 92 82 L88 116 Q86 140 58 140 Q30 140 27 114 Z" fill="#14100b" stroke="#c9a45c" stroke-width="3"/>
+              <path d="M108 82 Q106 68 118 68 L164 68 Q176 68 176 78 L173 114 Q170 140 142 140 Q114 140 112 116 Z" fill="#14100b" stroke="#c9a45c" stroke-width="3"/>
+              <path d="M92 84 Q100 76 108 84" fill="none" stroke="#c9a45c" stroke-width="5"/>
+              <path d="M38 82 L62 82 L44 128 L32 128 Z M122 82 L146 82 L128 128 L116 128 Z" fill="rgba(232,207,143,.20)"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>نظارة الإطار الذهبي</h3>
+            <p>إطار معدني خفيف بلمسة ذهبية وعدسات داكنة بحماية كاملة من الأشعة فوق البنفسجية.</p>
+            <div class="price-row"><span class="price">18,900 دج</span><span class="old-price">24,000 دج</span></div>
+            <button type="button" class="btn btn-gold choose" data-product="نظارة الإطار الذهبي" data-price="18900">اطلب هذه القطعة</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art"><span class="tag">صناعة يدوية</span>
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <rect x="24" y="58" width="152" height="104" rx="16" fill="#33220f" stroke="#c9a45c" stroke-width="2"/>
+              <rect x="36" y="70" width="128" height="80" rx="11" fill="none" stroke="#e8cf8f" stroke-dasharray="6 6" opacity=".8"/>
+              <path d="M118 96 L176 96 L176 128 L118 128 Q104 112 118 96 Z" fill="#453015" stroke="#c9a45c"/>
+              <circle cx="132" cy="112" r="6" fill="#e8cf8f"/>
+              <text x="66" y="120" text-anchor="middle" fill="#e8cf8f" font-size="12" letter-spacing="3" font-family="Georgia,serif">ATHIL</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>محفظة الجلد الطبيعي</h3>
+            <p>جلد طبيعي يزداد جمالاً مع الزمن، جيوب للبطاقات والأوراق وخياطة يدوية متينة.</p>
+            <div class="price-row"><span class="price">9,800 دج</span><span class="old-price">13,500 دج</span></div>
+            <button type="button" class="btn btn-gold choose" data-product="محفظة الجلد الطبيعي" data-price="9800">اطلب هذه القطعة</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art"><span class="tag">جلد إيطالي</span>
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <path d="M22 150 L22 104 Q22 92 36 94 L78 100 Q108 106 132 126 L168 142 Q182 148 182 160 L182 164 L22 164 Z" fill="#2c1d0d" stroke="#c9a45c" stroke-width="2"/>
+              <path d="M22 164 L182 164 L182 178 L22 178 Z" fill="#171008" stroke="#c9a45c"/>
+              <path d="M58 100 L84 128 M74 102 L100 130 M90 108 L114 134" stroke="#e8cf8f" stroke-width="4" stroke-linecap="round"/>
+              <path d="M36 94 Q60 128 58 164" fill="none" stroke="rgba(232,207,143,.5)" stroke-dasharray="5 5"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>حذاء جلدي كلاسيكي</h3>
+            <p>جلد طبيعي مصقول ونعل مريح مبطّن، مقاسات من 40 إلى 45 بألوان بني وأسود.</p>
+            <div class="price-row"><span class="price">26,500 دج</span><span class="old-price">33,000 دج</span></div>
+            <button type="button" class="btn btn-gold choose" data-product="حذاء جلدي كلاسيكي" data-price="26500">اطلب هذه القطعة</button>
+          </div>
+        </article>
+
+      </div>
+      <div class="car-nav">
+        <button type="button" id="carPrev" aria-label="المنتجات السابقة">→</button>
+        <button type="button" id="carNext" aria-label="المنتجات التالية">←</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== لماذا نحن ===== -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">لماذا أثيل</p>
+      <h2 data-words>فخامة بلا مخاطرة</h2>
+      <p>كل قطعة تخرج من ورشتنا تمرّ بفحص دقيق، وتصلك مغلفة كما يليق بهدية.</p>
+    </div>
+    <div class="why-grid">
+      <article class="why reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e8cf8f" stroke-width="1.7"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3"/><path d="M6 10h.01M18 16h.01"/></svg></div>
+        <h3>الدفع عند الاستلام</h3>
+        <p>لا دفع مسبق ولا بطاقة بنكية: ترى القطعة بين يديك أولاً، ثم تدفع نقداً.</p>
+      </article>
+      <article class="why reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e8cf8f" stroke-width="1.7"><path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div>
+        <h3>توصيل 69 ولاية</h3>
+        <p>نوصل إلى باب منزلك أو مكتب التوصيل في كل ولايات الوطن خلال 24 إلى 72 ساعة.</p>
+      </article>
+      <article class="why reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e8cf8f" stroke-width="1.7"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>ضمان الجودة</h3>
+        <p>ضمان سنة كاملة على عيوب الصناعة، واستبدال سهل خلال 7 أيام من الاستلام.</p>
+      </article>
+      <article class="why reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e8cf8f" stroke-width="1.7"><path d="M12 21s-7-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23 8.5 21.5 12 19 16.4 12 21 12 21z"/></svg></div>
+        <h3>حرفة جزائرية</h3>
+        <p>جلديات تُخاط بأيدي حرفيين جزائريين، وقطع محدودة لا تُنتج بكميات ضخمة.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== نموذج الطلب ===== -->
+<section id="order">
+  <div class="wrap order-grid">
+    <div class="order-copy reveal">
+      <p class="eyebrow">اطلب في دقيقة</p>
+      <h2 data-words>قطعتك الفاخرة على بُعد رسالة</h2>
+      <p>املأ الاستمارة وسيُفتح واتساب برسالة جاهزة فيها كل تفاصيل طلبك. نؤكد معك الطلب هاتفياً قبل الإرسال، وتدفع فقط عند الاستلام.</p>
+      <ul class="order-points">
+        <li><span class="tick">✓</span><span><b>الدفع عند الاستلام</b> — نقداً بعد معاينة القطعة.</span></li>
+        <li><span class="tick">✓</span><span><b>التوصيل إلى 69 ولاية</b> — للمنزل أو مكتب التوصيل.</span></li>
+        <li><span class="tick">✓</span><span><b>تأكيد سريع</b> — نتصل بك في نفس اليوم لتأكيد الطلب.</span></li>
+        <li><span class="tick">✓</span><span><b>تغليف هدايا</b> — علبة فاخرة وبطاقة إهداء عند الطلب.</span></li>
+      </ul>
+    </div>
+
+    <form class="order-form reveal" id="orderForm" novalidate>
+      <div class="field" id="f-product">
+        <label for="product">المنتج المختار</label>
+        <select id="product" name="product" required></select>
+        <p class="err">اختر منتجاً من القائمة.</p>
+      </div>
+      <div class="field" id="f-name">
+        <label for="name">الاسم الكامل</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: محمد بن أحمد" required>
+        <p class="err">أدخل اسمك الكامل (حرفان على الأقل).</p>
+      </div>
+      <div class="field" id="f-phone">
+        <label for="phone">رقم الهاتف</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:left" placeholder="05 / 06 / 07 XX XX XX XX" required>
+        <p class="hint">رقم جزائري من 10 أرقام يبدأ بـ 05 أو 06 أو 07.</p>
+        <p class="err">رقم غير صحيح: يجب أن يبدأ بـ 05 أو 06 أو 07 ويتكون من 10 أرقام.</p>
+      </div>
+      <div class="two">
+        <div class="field" id="f-wilaya">
+          <label for="wilaya">الولاية</label>
+          <select id="wilaya" name="wilaya" required></select>
+          <p class="err">اختر ولايتك.</p>
+        </div>
+        <div class="field" id="f-commune">
+          <label for="commune">البلدية</label>
+          <input id="commune" name="commune" type="text" placeholder="اسم البلدية" required>
+          <p class="err">أدخل اسم البلدية.</p>
+        </div>
+      </div>
+      <div class="summary" aria-live="polite">
+        <span id="summaryLabel">المجموع عند الاستلام (بدون التوصيل)</span>
+        <b id="summaryPrice">—</b>
+      </div>
+      <button type="submit" class="btn btn-gold magnetic">تأكيد الطلب عبر واتساب</button>
+      <p class="form-note">بالضغط على الزر سيُفتح واتساب برسالة جاهزة — اضغط «إرسال» هناك لإتمام الطلب.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== الأسئلة الشائعة ===== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">الأسئلة الشائعة</p>
+      <h2 data-words>كل ما تريد معرفته</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>كيف أدفع ثمن الطلب؟</summary>
+        <p>الدفع نقداً عند الاستلام فقط. لا نطلب أي دفع مسبق ولا تحويل: تعاين القطعة أولاً، وإذا رضيت عنها تدفع للموزّع.</p>
+      </details>
+      <details>
+        <summary>كم تستغرق مدة التوصيل وكم تكلفته؟</summary>
+        <p>نوصل إلى 69 ولاية خلال 24–48 ساعة للولايات الوسطى و48–72 ساعة لبقية الولايات. رسوم التوصيل تُحسب حسب الولاية وتُؤكَّد معك هاتفياً قبل الإرسال.</p>
+      </details>
+      <details>
+        <summary>هل يمكنني استبدال القطعة أو إرجاعها؟</summary>
+        <p>نعم، خلال 7 أيام من الاستلام إذا كانت القطعة بحالتها الأصلية مع علبتها، نستبدلها أو نعيد لك المبلغ بعد استرجاعها.</p>
+      </details>
+      <details>
+        <summary>هل المنتجات أصلية ومضمونة؟</summary>
+        <p>كل قطعة تحمل بطاقة ضمان سنة ضد عيوب الصناعة، والجلديات مصنوعة من جلد طبيعي 100٪ مخيط يدوياً في ورشات جزائرية.</p>
+      </details>
+      <details>
+        <summary>كيف أتابع طلبي بعد الإرسال؟</summary>
+        <p>بعد تأكيد الطلب عبر واتساب نرسل لك رقم التتبع، ويمكنك مراسلتنا في أي وقت على نفس الرقم لمعرفة حالة الشحنة.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:16px">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#c9a45c" stroke-width="2"/><path d="M24 10 L34 36 H29.5 L24 20 L18.5 36 H14 Z" fill="#e8cf8f"/><line x1="19" y1="29" x2="29" y2="29" stroke="#0a0908" stroke-width="2"/></svg>
+          <span>أثيل<small>ATHIL</small></span>
+        </a>
+        <p>دار جزائرية للقطع الفاخرة: ساعات وجلديات وعطور تُصنع بإتقان وتصلك أينما كنت، والدفع عند الاستلام.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#assembly">حرفة التجميع</a></li>
+          <li><a href="#products">المنتجات</a></li>
+          <li><a href="#why">لماذا نحن</a></li>
+          <li><a href="#order">اطلب الآن</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><a href="https://wa.me/213652058044" target="_blank" rel="noopener">واتساب: <span dir="ltr">+213 652 05 80 44</span></a></li>
+          <li><p>السبت – الخميس: 9:00 إلى 18:00</p></li>
+          <li><p>التوصيل: 69 ولاية · الدفع عند الاستلام</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> أثيل ATHIL — جميع الحقوق محفوظة.</span>
+      <span>صُنع بفخر في الجزائر</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/213652058044?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC" target="_blank" rel="noopener" aria-label="راسلنا عبر واتساب">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.7 2 6.7L4 29l7.5-2c1.4.7 2.9 1 4.5 1 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3C8 19.6 7.2 17.4 7.2 15 7.2 10.2 11.1 6.2 16 6.2s8.8 3.9 8.8 8.8-3.9 9.8-8.8 9.8zm4.8-7.2c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.5.1-2.4-1.2-4-2.7-5.3-5-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.4 0-.5l-.8-2c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.9.9-1.2 2.1-.3 4.1 1.2 2.7 3.2 5 5.9 6.4 2 .9 2.8 1 3.8.8.6-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+"use strict";
+/* ============================================================
+   أثيل ATHIL — قالب متجر فاخر أصلي
+   التخصيص السريع: عدّل رقم الواتساب هنا، والمنتجات من بطاقات
+   الكاروسيل (data-product / data-price) وستتحدث القائمة تلقائياً.
+   ============================================================ */
+const WHATSAPP = "213652058044";
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, c) => (c || document).querySelector(s);
+const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fmt = n => Number(n).toLocaleString("fr-DZ").replace(/[\u202f\u00a0 ]/g, ",") + " دج";
+
+/* ---------- عناوين تظهر كلمة كلمة ---------- */
+$$("[data-words]").forEach(el => {
+  const words = el.textContent.trim().split(/\s+/);
+  el.textContent = "";
+  words.forEach((w, i) => {
+    const s = document.createElement("span");
+    s.className = "w";
+    s.textContent = w;
+    s.style.transitionDelay = (i * 90) + "ms";
+    el.appendChild(s);
+    el.appendChild(document.createTextNode(" "));
+  });
+});
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  });
+}, { threshold: 0.25 });
+$$("[data-words], .reveal").forEach(el => reduced ? el.classList.add("in") : io.observe(el));
+
+/* ---------- أزرار مغناطيسية (سطح المكتب فقط) ---------- */
+if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+  $$(".magnetic").forEach(btn => {
+    btn.addEventListener("mousemove", e => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = "translate(" + x * 0.22 + "px," + y * 0.32 + "px)";
+    });
+    btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+  });
+}
+
+/* ---------- التجميع ثلاثي الأبعاد بالتمرير ---------- */
+const track = $("#assemblyTrack");
+const watch = $("#watch3d");
+const layers = $$(".layer", watch);
+const panels = $$(".stage-panel");
+const dots = $$(".stage-dots button");
+/* كل طبقة: [x, y, z, rotateX, rotateY, opacity] في وضع الانفجار */
+const EXPLODED = [
+  [0,    46, -190,  18,   0, 1],
+  [-200, -36,   50,   8, -40, 0.18],
+  [200,  -56,  150,  -6,  40, 0.18],
+  [-175,  66,  235, -14, -32, 0.18],
+  [185,   56,  315,  12,  36, 0.18]
+];
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+let activeStage = -1;
+
+function setStage(i) {
+  if (i === activeStage) return;
+  activeStage = i;
+  panels.forEach((p, j) => p.classList.toggle("active", j === i));
+  dots.forEach((d, j) => d.classList.toggle("on", j === i));
+}
+function renderAssembly() {
+  if (reduced) { /* مكتمل بلا حركة */
+    layers.forEach(l => { l.style.transform = "none"; l.style.opacity = "1"; });
+    watch.style.transform = "rotateX(4deg) rotateY(-6deg)";
+    panels.forEach(p => p.classList.add("active"));
+    return;
+  }
+  const total = track.offsetHeight - window.innerHeight;
+  const rect = track.getBoundingClientRect();
+  const p = total > 0 ? clamp(-rect.top / total, 0, 1) : 1;
+  const f = 0.42 + 0.58 * clamp(window.innerWidth / 950, 0, 1); /* تقليص الانفجار في الهاتف */
+  watch.style.transform =
+    "rotateX(" + (12 - 8 * p) + "deg) rotateY(" + (-24 + 30 * p) + "deg)";
+  layers.forEach((layer, i) => {
+    const local = easeOut(clamp(p * 5 - i, 0, 1)); /* كل طبقة تتجمع في مرحلتها */
+    const e = EXPLODED[i], k = 1 - local;
+    layer.style.transform =
+      "translate3d(" + e[0] * f * k + "px," + e[1] * k + "px," + e[2] * k + "px)" +
+      " rotateX(" + e[3] * k + "deg) rotateY(" + e[4] * k + "deg)";
+    layer.style.opacity = String(e[5] + (1 - e[5]) * local);
+  });
+  setStage(clamp(Math.floor(p * 5), 0, 4));
+}
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { renderAssembly(); ticking = false; });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+renderAssembly();
+
+dots.forEach(d => d.addEventListener("click", () => {
+  const stage = Number(d.dataset.goto);
+  const total = track.offsetHeight - window.innerHeight;
+  const top = track.getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({ top: top + total * (stage / 5 + 0.09), behavior: reduced ? "auto" : "smooth" });
+}));
+
+/* ---------- كاروسيل قابل للسحب ---------- */
+const carousel = $("#carousel");
+let dragging = false, startX = 0, startScroll = 0, dragged = 0;
+carousel.addEventListener("pointerdown", e => {
+  if (e.pointerType === "touch") return; /* اللمس: تمرير طبيعي */
+  dragging = true; dragged = 0;
+  startX = e.clientX; startScroll = carousel.scrollLeft;
+  carousel.classList.add("dragging");
+  carousel.setPointerCapture(e.pointerId);
+});
+carousel.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const dx = e.clientX - startX;
+  dragged = Math.max(dragged, Math.abs(dx));
+  carousel.scrollLeft = startScroll - dx;
+});
+const endDrag = () => { dragging = false; carousel.classList.remove("dragging"); };
+carousel.addEventListener("pointerup", endDrag);
+carousel.addEventListener("pointercancel", endDrag);
+carousel.addEventListener("click", e => {
+  if (dragged > 8) { e.preventDefault(); e.stopPropagation(); dragged = 0; }
+}, true);
+const step = () => Math.min(360, carousel.clientWidth * 0.85);
+$("#carNext").addEventListener("click", () =>
+  carousel.scrollBy({ left: -step(), behavior: reduced ? "auto" : "smooth" }));
+$("#carPrev").addEventListener("click", () =>
+  carousel.scrollBy({ left: step(), behavior: reduced ? "auto" : "smooth" }));
+
+/* ---------- المنتجات: تُبنى القائمة من بطاقات الكاروسيل ---------- */
+const productSelect = $("#product");
+const summaryPrice = $("#summaryPrice");
+const summaryLabel = $("#summaryLabel");
+const chooseBtns = $$(".choose");
+productSelect.innerHTML = '<option value="">— اختر منتجاً —</option>' +
+  chooseBtns.map(b =>
+    '<option value="' + b.dataset.product + '" data-price="' + b.dataset.price + '">' +
+    b.dataset.product + " — " + fmt(b.dataset.price) + "</option>"
+  ).join("");
+function updateSummary() {
+  const opt = productSelect.selectedOptions[0];
+  if (opt && opt.dataset.price) {
+    summaryLabel.textContent = opt.value + " — المجموع عند الاستلام (بدون التوصيل)";
+    summaryPrice.textContent = fmt(opt.dataset.price);
+  } else {
+    summaryLabel.textContent = "المجموع عند الاستلام (بدون التوصيل)";
+    summaryPrice.textContent = "—";
+  }
+}
+productSelect.addEventListener("change", updateSummary);
+chooseBtns.forEach(b => b.addEventListener("click", () => {
+  productSelect.value = b.dataset.product;
+  updateSummary();
+  document.getElementById("order").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  setTimeout(() => $("#name").focus({ preventScroll: true }), reduced ? 0 : 650);
+}));
+updateSummary();
+
+/* ---------- الولايات الـ69 ---------- */
+const WILAYAS = ["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة","أفلو","بريكة","القنطرة","بئر العاتر","العريشة","قصر الشلالة","عين وسارة","مسعد","قصر البخاري","بوسعادة","الأبيض سيدي الشيخ"];
+$("#wilaya").innerHTML = '<option value="">— اختر الولاية —</option>' +
+  WILAYAS.map((w, i) => '<option value="' + (i + 1) + " - " + w + '">' + (i + 1) + " - " + w + "</option>").join("");
+
+/* ---------- نموذج الطلب والتحقق ---------- */
+function mark(id, valid) {
+  $("#f-" + id).classList.toggle("invalid", !valid);
+  return valid;
+}
+$("#orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const product = productSelect.value;
+  const opt = productSelect.selectedOptions[0];
+  const price = opt && opt.dataset.price ? fmt(opt.dataset.price) : "";
+  const name = $("#name").value.trim();
+  const phone = $("#phone").value.replace(/[\s-]/g, "");
+  const wilaya = $("#wilaya").value;
+  const commune = $("#commune").value.trim();
+
+  const ok = [
+    mark("product", !!product),
+    mark("name", name.length >= 2),
+    mark("phone", /^0[567]\d{8}$/.test(phone)),
+    mark("wilaya", !!wilaya),
+    mark("commune", commune.length >= 2)
+  ].every(Boolean);
+  if (!ok) {
+    const firstBad = $(".field.invalid input, .field.invalid select");
+    if (firstBad) firstBad.focus();
+    return;
+  }
+  const msg =
+    "السلام عليكم، أريد تأكيد طلب من متجر أثيل:\n" +
+    "• المنتج: " + product + "\n" +
+    "• السعر: " + price + " (الدفع عند الاستلام)\n" +
+    "• الاسم: " + name + "\n" +
+    "• الهاتف: " + phone + "\n" +
+    "• الولاية: " + wilaya + "\n" +
+    "• البلدية: " + commune + "\n" +
+    "شكراً لكم.";
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+});
+["name", "phone", "commune"].forEach(id =>
+  $("#" + id).addEventListener("input", () => $("#f-" + id).classList.remove("invalid")));
+[productSelect, $("#wilaya")].forEach(el =>
+  el.addEventListener("change", () => el.closest(".field").classList.remove("invalid")));
+
+$("#year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
